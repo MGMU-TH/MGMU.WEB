@@ -148,7 +148,7 @@ window.searchStudent = async ()=>{
     }
   }catch(e){
     res.className='result err';
-    res.innerHTML='❌ Error: '+e.message+'<br><small>เช็ค Firestore Rules ต้องเป็น allow read, write: if true;</small>';
+    res.innerHTML='❌ Error: '+e.message+'<br><small>ระบบผิดพลาดแจ้งแอดมินเพื่อเช็ค Rule ฐานข้อมูล, write: if true;</small>';
     return;
   }
 
@@ -169,7 +169,7 @@ window.searchStudent = async ()=>{
     `;
   } else {
     res.className='result err';
-    res.innerHTML=`❌ ไม่พบรหัสนักศึกษา <b>${id}</b> ในระบบ<br><small style="opacity:.7">ใน Firestore มี students/${id} อยู่จริงไหม? ลองเช็คใน Firebase Console</small>`;
+    res.innerHTML=`❌ ไม่พบรหัสนักศึกษา <b>${id}</b> ในระบบ<br><small style="opacity:.7">ในฐานข้อมูลมี students/${id} อยู่จริงไหม? ติดต่อแอดมินเพื่อแก้ไขปัญหา</small>`;
   }
 };
 document.getElementById('studentIdInput').addEventListener('keypress', e=>{ if(e.key==='Enter') searchStudent(); });
