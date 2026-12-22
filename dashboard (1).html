@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><title>Dashboard | MGMU</title></head>
+<body>
+<h1>Dashboard ผู้ดูแลระบบ</h1>
+<p id="who">กำลังตรวจสอบสิทธิ์...</p>
+<button id="logoutBtn">ออกจากระบบ</button>
+
+<!-- เนื้อหา dashboard ของคุณวางตรงนี้
+     ข้อมูลลับจริงอย่าฝังในไฟล์นี้ ให้ดึงจาก Firestore หลังล็อกอิน -->
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// ใช้ config ชุดเดียวกับหน้า login
+const firebaseConfig = {
+  apiKey: "AIzaSyCg8IN6QUb4O3TAk-kGkoiefxGsezw1dPE",
+  authDomain: "mgmu-7ac39.firebaseapp.com",
+  databaseURL: "https://mgmu-7ac39-default-rtdb.firebaseio.com",
+  projectId: "mgmu-7ac39",
+  storageBucket: "mgmu-7ac39.firebasestorage.app",
+  messagingSenderId: "371565700622",
+  appId: "1:371565700622:web:382d7a4a695daa2b1dfe5f"
+};
+const auth = getAuth(initializeApp(firebaseConfig));
+
+// อีเมลที่อนุญาต ต้องตรงกับหน้า login
+const ALLOWED_EMAILS = [
+  "alice.sunder222@gmail.com",
+  "alice.sunder222@gamil.com"
+];
+
+// กันคนพิมพ์ URL เข้า dashboard ตรงๆ โดยไม่ล็อกอิน
+onAuthStateChanged(auth, async user => {
+  if (!user || !ALLOWED_EMAILS.includes(user.email.toLowerCase())) {
+    if (user) await signOut(auth);
+    window.location.href = "login.html"; return;
+  }
+  document.getElementById('who').textContent = "ล็อกอินเป็น: " + user.email;
+});
+document.getElementById('logoutBtn').onclick = async () => {
+  await signOut(auth);
+  window.location.href = "login.html";
+};
+</script>
+</body></html>
