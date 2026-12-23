@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "site": "mgmu-th",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".github/**",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
